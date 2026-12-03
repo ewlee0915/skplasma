@@ -2843,6 +2843,127 @@
     .update-note-history section.is-page-first {
       border-top: 0;
     }
+/* 메인: Today 전용 카운터 */
+#visitor-counter {
+  gap: 10px;
+  padding: 6px 11px;
+  border-color: #dce3ec;
+  border-radius: 9px;
+  background: #fff;
+}
+
+#visitor-counter .visitor-counter-item {
+  gap: 7px;
+}
+
+#visitor-counter .visitor-counter-label {
+  color: #687588;
+  font-size: 11px;
+}
+
+#visitor-counter strong {
+  color: #a8223d;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-counter-arrow {
+  color: #929ba8;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#visitor-counter:hover {
+  border-color: #d98292;
+  background: #fff7f8;
+}
+
+#visitor-counter:hover .visitor-counter-arrow {
+  color: #a8223d;
+}
+
+/* 방문 통계 팝업 */
+#visitor-history-dialog {
+  width: 340px;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+#visitor-history-title {
+  color: #26364b;
+  font-size: 15px;
+}
+
+/* 팝업 상단 누적 방문 카드 */
+.visitor-total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid #efd4da;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #fff8fa, #fff3ef);
+}
+
+.visitor-total-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.visitor-total-label {
+  color: #a8223d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.visitor-total-description {
+  color: #738096;
+  font-size: 10px;
+}
+
+.visitor-total-number {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+#visitor-total {
+  color: #a8223d;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.visitor-total-number > span {
+  color: #8b6570;
+  font-size: 11px;
+}
+
+#visitor-history-dialog .visitor-history-chart {
+  gap: 13px;
+  margin: 18px 0 2px;
+}
+
+@media screen and (max-width: 480px) {
+  #visitor-counter {
+    gap: 8px;
+    padding: 6px 9px;
+  }
+
+  #visitor-history-dialog {
+    padding: 18px 16px;
+  }
+}
   </style>
 </head>
 
@@ -2855,7 +2976,7 @@
           id="visitor-counter"
           class="visitor-counter"
           type="button"
-          aria-label="방문 통계: 직전 7일 방문 수 보기"
+          aria-label="오늘 방문 수 및 최근 7일 방문 통계 보기"
           aria-haspopup="dialog"
           aria-controls="visitor-history-dialog"
         >
@@ -2863,16 +2984,7 @@
             <span class="visitor-counter-label">Today</span>
             <strong id="visitor-today">-</strong>
           </span>
-
-          <span
-            class="visitor-counter-divider"
-            aria-hidden="true"
-          ></span>
-
-          <span class="visitor-counter-item">
-            <span class="visitor-counter-label">Total</span>
-            <strong id="visitor-total">-</strong>
-          </span>
+          <span class="visitor-counter-arrow" aria-hidden="true">›</span>
         </button>
 
         <div class="main-quick-right">
@@ -3742,6 +3854,18 @@
         type="button"
         aria-label="방문 통계 닫기"
       >×</button>
+    </div>
+
+    <div class="visitor-total-card" aria-label="누적 방문 수">
+      <div class="visitor-total-caption">
+        <span class="visitor-total-label">Total</span>
+        <span class="visitor-total-description">누적 방문</span>
+      </div>
+
+      <div class="visitor-total-number">
+        <strong id="visitor-total">-</strong>
+        <span>회</span>
+      </div>
     </div>
 
     <p id="visitor-history-status" role="status"></p>
@@ -8120,9 +8244,8 @@
           totalElement.textContent = data.total.toLocaleString("ko-KR");
           counter.setAttribute(
             "aria-label",
-            `오늘 방문 ${data.today.toLocaleString("ko-KR")}회, ` +
-            `누적 방문 ${data.total.toLocaleString("ko-KR")}회. ` +
-            "직전 7일 방문 통계 보기"
+            `오늘 방문 ${data.today.toLocaleString("ko-KR")}회. ` +
+            "누적 방문 및 최근 7일 방문 통계 보기"
           );
 
           counter.title = visitorId
@@ -8667,7 +8790,14 @@
     // Esc 키로 닫을 때도 체크한 설정을 저장합니다.
     popup.addEventListener("cancel", savePreference);
 
-    if (surveyEnabled && hiddenDate !== localDate()) {
+    // 설문 종료: 2026년 12월 11일 오후 6시 (한국시간)
+    const surveyEndAt = new Date("2026-12-11T18:00:00+09:00").getTime();
+
+    if (
+      surveyEnabled &&
+      Date.now() < surveyEndAt &&
+      hiddenDate !== localDate()
+    ) {
       popup.showModal();
     }
   })();
