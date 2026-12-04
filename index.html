@@ -2964,6 +2964,74 @@
     padding: 18px 16px;
   }
 }
+/* 상단: 작은 전체 누적 방문 영역 */
+#visitor-history-dialog .visitor-history-heading {
+  align-items: center;
+  gap: 10px;
+}
+
+#visitor-history-dialog .visitor-total-card {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  gap: 10px;
+  border-color: #efdce1;
+  border-radius: 10px;
+  background: #fff8fa;
+}
+
+#visitor-history-dialog .visitor-total-caption {
+  gap: 3px;
+}
+
+#visitor-history-dialog .visitor-total-label {
+  font-size: 11px;
+}
+
+#visitor-history-dialog .visitor-total-description {
+  font-size: 10px;
+}
+
+#visitor-history-dialog #visitor-total {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+#visitor-history-dialog .visitor-total-number > span {
+  font-size: 10px;
+}
+
+/* 누적 방문과 최근 7일 내역을 구분 */
+.visitor-history-section-heading {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e8edf3;
+}
+
+#visitor-history-dialog #visitor-history-title {
+  font-size: 14px;
+}
+
+/* 조회 기간 설명을 화면에도 표시 */
+#visitor-history-dialog #visitor-history-subtitle {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 5px 0 0;
+  padding: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: #738096;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#visitor-history-dialog .visitor-history-chart {
+  margin-top: 14px;
+}
   </style>
 </head>
 
@@ -3836,17 +3904,18 @@
     aria-labelledby="visitor-history-title"
     aria-describedby="visitor-history-subtitle"
   >
+        <!-- 전체 기간 누적 방문 + 닫기 -->
     <div class="visitor-history-heading">
-      <div>
-        <h2 id="visitor-history-title" tabindex="-1">
-          최근 7일간 방문자 통계
-        </h2>
-        <p
-          id="visitor-history-subtitle"
-          class="visitor-history-subtitle"
-        >
-          오늘을 제외한 직전 7일 · 한국시간 기준
-        </p>
+      <div class="visitor-total-card" aria-label="전체 기간 누적 방문 수">
+        <div class="visitor-total-caption">
+          <span class="visitor-total-label">Total</span>
+          <span class="visitor-total-description">전체 기간 누적</span>
+        </div>
+
+        <div class="visitor-total-number">
+          <strong id="visitor-total">-</strong>
+          <span>회</span>
+        </div>
       </div>
 
       <button
@@ -3856,16 +3925,17 @@
       >×</button>
     </div>
 
-    <div class="visitor-total-card" aria-label="누적 방문 수">
-      <div class="visitor-total-caption">
-        <span class="visitor-total-label">Total</span>
-        <span class="visitor-total-description">누적 방문</span>
-      </div>
-
-      <div class="visitor-total-number">
-        <strong id="visitor-total">-</strong>
-        <span>회</span>
-      </div>
+    <!-- 최근 7일 내역 -->
+    <div class="visitor-history-section-heading">
+      <h2 id="visitor-history-title" tabindex="-1">
+        최근 7일간 방문자 통계
+      </h2>
+      <p
+        id="visitor-history-subtitle"
+        class="visitor-history-subtitle"
+      >
+        오늘을 제외한 직전 7일 · 한국시간 기준
+      </p>
     </div>
 
     <p id="visitor-history-status" role="status"></p>
