@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data: blob:; frame-src 'self' about:; connect-src https://skplasma-holidays.eunwook.workers.dev https://skplasma-guestbook.eunwook.workers.dev https://skplasma-visitors.eunwook.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"
+    content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' about:; connect-src https://skplasma-holidays.eunwook.workers.dev https://skplasma-guestbook.eunwook.workers.dev https://skplasma-visitors.eunwook.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"
   >
   <title>SK플라즈마 결제청구 에이전트</title>
   <link rel="icon" type="image/png" href="./sk_icon.png?v=1">
@@ -135,45 +135,56 @@
       margin-bottom: 10px;
     }
 
-    .visitor-counter {
+    #visitor-counter {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      gap: 9px;
+      gap: 10px;
       min-height: 34px;
-      padding: 6px 10px;
-      border: 1px solid #d3dae3;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border: 1px solid #dce3ec;
+      border-radius: 9px;
       background: #fff;
       color: #526276;
       font-size: 12px;
+      font-weight: 400;
       line-height: 1.4;
       white-space: nowrap;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .visitor-counter-item {
+    #visitor-counter .visitor-counter-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 7px;
     }
 
-    .visitor-counter-label {
-      color: #738096;
+    #visitor-counter .visitor-counter-label {
+      color: #687588;
+      font-size: 11px;
     }
 
-    .visitor-counter strong {
-      color: #244568;
-      font-size: inherit;
-      font-weight: 700;
+    #visitor-counter strong {
+      color: #a8223d;
+      font-size: 13px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
-    .visitor-counter-divider {
-      flex-shrink: 0;
-      width: 1px;
-      height: 12px;
-      background: #dce3ec;
+    .visitor-counter-arrow {
+      color: #929ba8;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    #visitor-counter:hover {
+      border-color: #d98292;
+      background: #fff7f8;
+    }
+
+    #visitor-counter:hover .visitor-counter-arrow {
+      color: #a8223d;
     }
 
     .main-quick-right {
@@ -830,10 +841,6 @@
       border: 0;
     }
 
-    .summary colgroup {
-      display: none;
-    }
-
     .summary thead,
     .summary tbody {
       display: block;
@@ -1004,6 +1011,29 @@
       background: var(--date-background);
     }
 
+    /* 전월 미결제액: 연한 붉은 배경으로 구분 */
+    #report-sheet .detail tbody tr.previous-unpaid-row > td {
+      border-color: #e8c7cf;
+      background: #fff3f5;
+      color: #9f2941;
+    }
+
+    #report-sheet .detail tbody tr.previous-unpaid-row > td:first-child {
+      font-weight: 700;
+    }
+
+    #report-sheet .detail tbody tr.previous-unpaid-row > td.amount {
+      background: #fbe5eb;
+      color: #a8223d;
+      font-weight: 700;
+    }
+
+    #report-sheet .previous-unpaid-row .note-input {
+      border-color: #e8c7cf;
+      background: #fffafb;
+      color: #9f2941;
+    }
+
     .detail tfoot td {
       height: 46px;
       border: 1px solid var(--border);
@@ -1044,10 +1074,6 @@
       color: #687b92;
       font-size: 10px;
       line-height: 1.8;
-    }
-
-    #holiday-report-warning {
-      display: none !important;
     }
 
     .comment-title {
@@ -1406,6 +1432,10 @@
       font-weight: 700;
     }
 
+    .aggregate-ledger tfoot > tr:first-child > td {
+      border-bottom: 2px solid #bac9da;
+    }
+
     .aggregate-ledger tfoot td:nth-child(1),
     .aggregate-ledger tfoot td:nth-child(2) {
       text-align: center;
@@ -1415,6 +1445,54 @@
     #aggregate-filter-paid-total {
       text-align: right;
       white-space: nowrap;
+    }
+
+    /* 세부내역 청구 조정 및 최종 합계 */
+    .aggregate-ledger tfoot .ledger-adjustment-row > td {
+      border-top: 1px solid #dce3ec;
+      background: #fafbfd;
+      color: #526276;
+      font-weight: 400;
+    }
+
+    .aggregate-ledger tfoot .ledger-adjustment-row > td:nth-child(2) {
+      text-align: left;
+    }
+
+    .aggregate-ledger tfoot .ledger-adjustment-row > td[colspan="2"] {
+      font-size: 10px;
+      text-align: left;
+    }
+
+    .aggregate-ledger tfoot .ledger-previous-row > td {
+      border-color: #e8c7cf;
+      background: #fff3f5;
+      color: #9f2941;
+    }
+
+    .aggregate-ledger tfoot .ledger-request-total > td {
+      border-top: 2px solid #bac9da;
+      background: #e7eef8;
+      color: #174b80;
+      font-weight: 700;
+    }
+
+    .aggregate-ledger tfoot td.ledger-adjustment-value {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .aggregate-ledger tfoot .ledger-adjustment-row > td.ledger-adjustment-value {
+      font-weight: 400;
+    }
+
+    .aggregate-ledger tfoot td.ledger-reconcile-notice {
+      background: #fffdeb;
+      color: #856118;
+      font-size: 10px;
+      font-weight: 400;
+      text-align: left;
     }
 
     .aggregate-export-header {
@@ -1705,6 +1783,10 @@
       border-top: 1px dotted #c9c5ad;
     }
 
+    .update-note-history section.is-page-first {
+      border-top: 0;
+    }
+
     .update-note-history h3 {
       margin: 0 0 6px;
       color: var(--navy);
@@ -1731,6 +1813,44 @@
       padding: 6px 14px;
       background: #526276;
       font-size: 12px;
+    }
+
+    /* 업데이트 노트·의견 게시판 페이지 이동 */
+    .history-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .history-pagination button {
+      min-width: 64px;
+      padding: 7px 12px;
+      border: 1px solid #d5dde7;
+      border-radius: 7px;
+      background: #f5f8fc;
+      color: #526276;
+      font-size: 12px;
+    }
+
+    .history-pagination button:disabled,
+    #guestbook-dialog .history-pagination button:disabled {
+      background: #eef1f5;
+      color: #929ba8;
+      cursor: not-allowed;
+    }
+
+    .history-pagination button:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .history-pagination span {
+      min-width: 48px;
+      color: #526276;
+      font-size: 12px;
+      text-align: center;
     }
 
     /* ========================================
@@ -1973,7 +2093,307 @@
     }
 
     /* ========================================
-       11. 화면 크기별 설정
+       11. 방문 통계 팝업
+       ======================================== */
+
+    #visitor-history-dialog {
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      max-height: 85vh;
+      margin: auto;
+      padding: 20px;
+      overflow: auto;
+      border: 1px solid #dce3ec;
+      border-radius: 16px;
+      background: #fff;
+      color: #25354a;
+      font-family: inherit;
+      box-shadow: 0 16px 60px #16283b26;
+    }
+
+    #visitor-history-dialog::backdrop {
+      background: rgba(18, 32, 50, 0.4);
+    }
+
+    .visitor-history-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .visitor-total-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      min-width: 0;
+      gap: 10px;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid #efdce1;
+      border-radius: 10px;
+      background: #fff8fa;
+    }
+
+    .visitor-total-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .visitor-total-label {
+      color: #a8223d;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .visitor-total-description {
+      color: #738096;
+      font-size: 10px;
+    }
+
+    .visitor-total-number {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    #visitor-total {
+      color: #a8223d;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .visitor-total-number > span {
+      color: #8b6570;
+      font-size: 10px;
+    }
+
+    #visitor-history-close {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #dce3ec;
+      border-radius: 8px;
+      background: #f7f9fc;
+      color: #526276;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    #visitor-history-close:hover {
+      background: #edf2f8;
+    }
+
+    #visitor-history-close:focus-visible,
+    #visitor-history-retry:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    .visitor-history-section-heading {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e8edf3;
+    }
+
+    #visitor-history-title {
+      margin: 0;
+      color: #26364b;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      line-height: 1.5;
+    }
+
+    .visitor-history-subtitle {
+      margin: 5px 0 0;
+      color: #738096;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .visitor-history-chart {
+      display: grid;
+      gap: 13px;
+      margin: 14px 0 2px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .visitor-history-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .visitor-history-date {
+      color: #526276;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visitor-history-track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f0f3f7;
+    }
+
+    .visitor-history-bar {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #dca0ad, #bc536b);
+    }
+
+    .visitor-history-row.is-peak .visitor-history-bar {
+      background: linear-gradient(90deg, #cc627a, #b71935);
+    }
+
+    .visitor-history-row.is-peak .visitor-history-value {
+      color: #a8223d;
+    }
+
+    .visitor-history-value {
+      color: #244568;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visitor-history-row.is-untracked .visitor-history-track {
+      border: 1px dashed #dce3ec;
+      background: #fafbfd;
+    }
+
+    .visitor-history-row.is-untracked .visitor-history-value {
+      color: #929ba8;
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    #visitor-history-status {
+      margin: 16px 0 4px;
+      color: #65758a;
+      font-size: 11px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    #visitor-history-status:empty {
+      display: none;
+    }
+
+    #visitor-history-status.is-error {
+      color: #a8223d;
+    }
+
+    /* 조회 완료 문구는 숨기고 로딩·오류 안내만 표시 */
+    #visitor-history-dialog:has(
+      #visitor-history-content:not([hidden])
+    ) #visitor-history-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #visitor-history-retry {
+      display: block;
+      margin: 8px auto 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #526276;
+      font-size: 12px;
+    }
+
+    /* ========================================
+       12. 설문조사 팝업
+       ======================================== */
+
+    #surveyPopup {
+      width: min(420px, calc(100% - 40px));
+      padding: 28px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      color: #222;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    #surveyPopup::backdrop {
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    #surveyPopup h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    #surveyPopup p {
+      margin: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .survey-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .survey-actions a,
+    .survey-actions button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    #surveyJoin {
+      background: #007f83;
+      color: #fff;
+    }
+
+    #surveyLater {
+      background: #f0f2f4;
+      color: #333;
+    }
+
+    .survey-hide {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* ========================================
+       13. 화면 크기별 설정
        ======================================== */
 
     @media screen {
@@ -2199,9 +2619,9 @@
         gap: 4px;
       }
 
-      .visitor-counter {
-        gap: 7px;
-        padding: 6px 8px;
+      #visitor-counter {
+        gap: 8px;
+        padding: 6px 9px;
         font-size: 10px;
       }
 
@@ -2218,10 +2638,19 @@
       .gb-fields {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      #visitor-history-dialog {
+        padding: 18px 16px;
+      }
+
+      .visitor-history-row {
+        grid-template-columns: 70px minmax(0, 1fr) 62px;
+        gap: 7px;
+      }
     }
 
     /* ========================================
-       12. 인쇄 및 출력용 스타일
+       14. 인쇄 및 출력용 스타일
        ======================================== */
 
     .print-input-text {
@@ -2418,620 +2847,6 @@
         break-inside: avoid;
       }
     }
-    /* 전월 미결제액: 연한 붉은 배경으로 구분 */
-    #report-sheet .detail tbody tr.previous-unpaid-row > td {
-      border-color: #e8c7cf;
-      background: #fff3f5;
-      color: #9f2941;
-    }
-
-    #report-sheet .detail tbody tr.previous-unpaid-row > td:first-child {
-      font-weight: 700;
-    }
-
-    #report-sheet .detail tbody tr.previous-unpaid-row > td.amount {
-      background: #fbe5eb;
-      color: #a8223d;
-      font-weight: 700;
-    }
-
-    #report-sheet .previous-unpaid-row .note-input {
-      border-color: #e8c7cf;
-      background: #fffafb;
-      color: #9f2941;
-    }
-    /* ========================================
-       방문 통계 팝업
-       ======================================== */
-
-    #visitor-counter {
-      gap: 9px;
-      flex-shrink: 0;
-      font-weight: 400;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    #visitor-counter:hover {
-      border-color: #d98292;
-      background: #fff7f8;
-    }
-
-    #visitor-history-dialog {
-      width: 480px;
-      max-width: calc(100vw - 24px);
-      max-height: 85vh;
-      margin: auto;
-      padding: 24px;
-      overflow: auto;
-      border: 1px solid #dce3ec;
-      border-radius: 18px;
-      background: #fff;
-      color: #25354a;
-      font-family: inherit;
-      box-shadow: 0 16px 60px #16283b26;
-    }
-
-    #visitor-history-dialog::backdrop {
-      background: rgba(18, 32, 50, 0.4);
-    }
-
-    .visitor-history-heading {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    #visitor-history-title {
-      margin: 0;
-      color: var(--navy);
-      font-size: 20px;
-      letter-spacing: -0.5px;
-      line-height: 1.5;
-    }
-
-    .visitor-history-subtitle {
-      margin: 5px 0 0;
-      color: #738096;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    #visitor-history-close {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border: 1px solid #dce3ec;
-      border-radius: 10px;
-      background: #f7f9fc;
-      color: #526276;
-      font-size: 24px;
-      line-height: 1;
-    }
-
-    #visitor-history-close:hover {
-      background: #edf2f8;
-    }
-
-    #visitor-history-close:focus-visible,
-    #visitor-history-retry:focus-visible {
-      outline: 2px solid var(--navy);
-      outline-offset: 3px;
-    }
-
-    .visitor-history-summary {
-      margin-top: 20px;
-      padding: 16px 18px;
-      border: 1px solid #efd4da;
-      border-radius: 12px;
-      background: linear-gradient(120deg, #fff8fa, #fff3ef);
-    }
-
-    #visitor-history-period {
-      margin: 0 0 7px;
-      color: #738096;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    .visitor-history-total-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      color: #526276;
-      font-size: 12px;
-    }
-
-    #visitor-history-total {
-      color: #a8223d;
-      font-size: 26px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .visitor-history-chart {
-      display: grid;
-      gap: 16px;
-      margin: 22px 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .visitor-history-row {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr) 64px;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-    }
-
-    .visitor-history-date {
-      color: #526276;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .visitor-history-track {
-      height: 12px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: #f0f3f7;
-    }
-
-    .visitor-history-bar {
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #dca0ad, #bc536b);
-    }
-
-    .visitor-history-row.is-peak .visitor-history-bar {
-      background: linear-gradient(90deg, #cc627a, #b71935);
-    }
-
-    .visitor-history-row.is-peak .visitor-history-value {
-      color: #a8223d;
-    }
-
-    .visitor-history-value {
-      color: #244568;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: right;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .visitor-history-row.is-untracked .visitor-history-track {
-      border: 1px dashed #dce3ec;
-      background: #fafbfd;
-    }
-
-    .visitor-history-row.is-untracked .visitor-history-value {
-      color: #929ba8;
-      font-size: 11px;
-      font-weight: 400;
-    }
-
-    .visitor-history-guide {
-      margin: 0;
-      padding-top: 14px;
-      border-top: 1px solid #e8edf3;
-      color: #738096;
-      font-size: 11px;
-      line-height: 1.9;
-      word-break: keep-all;
-    }
-
-    #visitor-history-status {
-      margin: 20px 0;
-      color: #65758a;
-      font-size: 13px;
-      line-height: 1.8;
-      text-align: center;
-    }
-
-    #visitor-history-status:empty {
-      display: none;
-    }
-
-    #visitor-history-status.is-error {
-      color: #a8223d;
-    }
-
-    #visitor-history-retry {
-      display: block;
-      margin: 0 auto;
-      padding: 8px 16px;
-      border-radius: 8px;
-      background: #526276;
-      font-size: 12px;
-    }
-
-    @media screen and (max-width: 480px) {
-      #visitor-counter {
-        gap: 7px;
-        padding: 6px 8px;
-      }
-
-      #visitor-history-dialog {
-        padding: 20px 16px;
-      }
-
-      .visitor-history-row {
-        grid-template-columns: 70px minmax(0, 1fr) 62px;
-        gap: 7px;
-      }
-    }
-    /* 방문 통계: 제목과 그래프만 표시하는 소형 팝업 */
-    #visitor-history-dialog {
-      width: 320px;
-      max-width: calc(100vw - 24px);
-      padding: 18px;
-      border-radius: 14px;
-    }
-
-    .visitor-history-heading {
-      align-items: center;
-      gap: 8px;
-    }
-
-    #visitor-history-title {
-      font-size: 15px;
-      letter-spacing: -0.5px;
-      line-height: 1.5;
-    }
-
-    #visitor-history-close {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      font-size: 20px;
-    }
-
-    /* 부제는 화면에서 숨기되 접근성 설명으로 유지 */
-    #visitor-history-subtitle {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    #visitor-history-dialog .visitor-history-summary,
-    #visitor-history-dialog .visitor-history-guide {
-      display: none;
-    }
-
-    #visitor-history-dialog .visitor-history-chart {
-      gap: 12px;
-      margin: 18px 0 2px;
-    }
-
-    #visitor-history-dialog .visitor-history-row {
-      grid-template-columns: 64px minmax(0, 1fr) 48px;
-      gap: 8px;
-      font-size: 11px;
-    }
-
-    .visitor-history-track {
-      height: 9px;
-    }
-
-    .visitor-history-value {
-      font-size: 11px;
-    }
-
-    .visitor-history-row.is-untracked .visitor-history-value {
-      font-size: 10px;
-    }
-
-    #visitor-history-status {
-      margin: 16px 0 4px;
-      font-size: 11px;
-    }
-
-    /* 조회 완료 문구는 숨기고 로딩·오류 안내만 표시 */
-    #visitor-history-dialog:has(
-      #visitor-history-content:not([hidden])
-    ) #visitor-history-status {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-    /* 세부내역 청구 조정 및 최종 합계 */
-    .aggregate-ledger tfoot .ledger-adjustment-row > td {
-      border-top: 1px solid #dce3ec;
-      background: #fafbfd;
-      color: #526276;
-      font-weight: 400;
-    }
-
-    .aggregate-ledger tfoot .ledger-adjustment-row > td:nth-child(2) {
-      text-align: left;
-    }
-
-    .aggregate-ledger tfoot .ledger-adjustment-row > td[colspan="2"] {
-      font-size: 10px;
-      text-align: left;
-    }
-
-    .aggregate-ledger tfoot .ledger-previous-row > td {
-      border-color: #e8c7cf;
-      background: #fff3f5;
-      color: #9f2941;
-    }
-
-    .aggregate-ledger tfoot .ledger-request-total > td {
-      border-top: 2px solid #bac9da;
-      background: #e7eef8;
-      color: #174b80;
-      font-weight: 700;
-    }
-
-    .aggregate-ledger tfoot td.ledger-adjustment-value {
-      text-align: right;
-      white-space: nowrap;
-      font-weight: 700;
-    }
-
-    .aggregate-ledger tfoot td.ledger-reconcile-notice {
-      background: #fffdeb;
-      color: #856118;
-      font-size: 10px;
-      font-weight: 400;
-      text-align: left;
-    }
-    /* 소계 행 아래 굵은 구분선 */
-    .aggregate-ledger tfoot > tr:first-child > td {
-      border-bottom: 2px solid #bac9da;
-    }
-    /* 소계 아래 반영 항목의 금액은 일반 굵기로 표시 */
-    .aggregate-ledger tfoot .ledger-adjustment-row > td.ledger-adjustment-value {
-      font-weight: 400;
-    }
-    /* 업데이트 노트·의견 게시판 페이지 이동 */
-    .history-pagination {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .history-pagination button {
-      min-width: 64px;
-      padding: 7px 12px;
-      border: 1px solid #d5dde7;
-      border-radius: 7px;
-      background: #f5f8fc;
-      color: #526276;
-      font-size: 12px;
-    }
-
-    .history-pagination button:disabled,
-    #guestbook-dialog .history-pagination button:disabled {
-      background: #eef1f5;
-      color: #929ba8;
-      cursor: not-allowed;
-    }
-
-    .history-pagination button:focus-visible {
-      outline: 2px solid var(--navy);
-      outline-offset: 2px;
-    }
-
-    .history-pagination span {
-      min-width: 48px;
-      color: #526276;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    /* 페이지 첫 항목의 위쪽 점선 제거 */
-    .update-note-history section.is-page-first {
-      border-top: 0;
-    }
-/* 메인: Today 전용 카운터 */
-#visitor-counter {
-  gap: 10px;
-  padding: 6px 11px;
-  border-color: #dce3ec;
-  border-radius: 9px;
-  background: #fff;
-}
-
-#visitor-counter .visitor-counter-item {
-  gap: 7px;
-}
-
-#visitor-counter .visitor-counter-label {
-  color: #687588;
-  font-size: 11px;
-}
-
-#visitor-counter strong {
-  color: #a8223d;
-  font-size: 13px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.visitor-counter-arrow {
-  color: #929ba8;
-  font-size: 18px;
-  line-height: 1;
-}
-
-#visitor-counter:hover {
-  border-color: #d98292;
-  background: #fff7f8;
-}
-
-#visitor-counter:hover .visitor-counter-arrow {
-  color: #a8223d;
-}
-
-/* 방문 통계 팝업 */
-#visitor-history-dialog {
-  width: 340px;
-  padding: 20px;
-  border-radius: 16px;
-}
-
-#visitor-history-title {
-  color: #26364b;
-  font-size: 15px;
-}
-
-/* 팝업 상단 누적 방문 카드 */
-.visitor-total-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 14px 16px;
-  border: 1px solid #efd4da;
-  border-radius: 12px;
-  background: linear-gradient(120deg, #fff8fa, #fff3ef);
-}
-
-.visitor-total-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.visitor-total-label {
-  color: #a8223d;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.visitor-total-description {
-  color: #738096;
-  font-size: 10px;
-}
-
-.visitor-total-number {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 4px;
-  min-width: 0;
-}
-
-#visitor-total {
-  color: #a8223d;
-  font-size: 27px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.8px;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.visitor-total-number > span {
-  color: #8b6570;
-  font-size: 11px;
-}
-
-#visitor-history-dialog .visitor-history-chart {
-  gap: 13px;
-  margin: 18px 0 2px;
-}
-
-@media screen and (max-width: 480px) {
-  #visitor-counter {
-    gap: 8px;
-    padding: 6px 9px;
-  }
-
-  #visitor-history-dialog {
-    padding: 18px 16px;
-  }
-}
-/* 상단: 작은 전체 누적 방문 영역 */
-#visitor-history-dialog .visitor-history-heading {
-  align-items: center;
-  gap: 10px;
-}
-
-#visitor-history-dialog .visitor-total-card {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 10px 12px;
-  gap: 10px;
-  border-color: #efdce1;
-  border-radius: 10px;
-  background: #fff8fa;
-}
-
-#visitor-history-dialog .visitor-total-caption {
-  gap: 3px;
-}
-
-#visitor-history-dialog .visitor-total-label {
-  font-size: 11px;
-}
-
-#visitor-history-dialog .visitor-total-description {
-  font-size: 10px;
-}
-
-#visitor-history-dialog #visitor-total {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-}
-
-#visitor-history-dialog .visitor-total-number > span {
-  font-size: 10px;
-}
-
-/* 누적 방문과 최근 7일 내역을 구분 */
-.visitor-history-section-heading {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid #e8edf3;
-}
-
-#visitor-history-dialog #visitor-history-title {
-  font-size: 14px;
-}
-
-/* 조회 기간 설명을 화면에도 표시 */
-#visitor-history-dialog #visitor-history-subtitle {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 5px 0 0;
-  padding: 0;
-  overflow: visible;
-  clip-path: none;
-  white-space: normal;
-  color: #738096;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-#visitor-history-dialog .visitor-history-chart {
-  margin-top: 14px;
-}
   </style>
 </head>
 
@@ -3042,7 +2857,6 @@
       <div class="main-quick-actions">
         <button
           id="visitor-counter"
-          class="visitor-counter"
           type="button"
           aria-label="오늘 방문 수 및 최근 7일 방문 통계 보기"
           aria-haspopup="dialog"
@@ -3486,8 +3300,6 @@
             </div>
           </div>
 
-          <div id="holiday-report-warning" hidden></div>
-
           <div class="comment-title">Comment</div>
           <div
             class="comment"
@@ -3590,7 +3402,7 @@
     class="no-print"
     aria-labelledby="update-note-title"
   >
-    <h2 id="update-note-title" tabindex="-1" autofocus>
+    <h2 id="update-note-title" tabindex="-1">
       Update Note
     </h2>
 
@@ -3697,6 +3509,7 @@
         <p>배포용 버전 생성 완료</p>
       </section>
     </div>
+
     <nav class="history-pagination" aria-label="업데이트 노트 페이지 이동">
       <button
         id="update-note-prev"
@@ -3844,7 +3657,7 @@
       </p>
 
       <div class="gb-editor-actions">
-        <button id="gb-submit" type="button" disabled>
+        <button id="gb-submit" type="button">
           의견 등록
         </button>
 
@@ -3872,6 +3685,7 @@
     </p>
 
     <div id="gb-list" aria-label="등록된 의견 목록"></div>
+
     <nav class="history-pagination" aria-label="의견 목록 페이지 이동">
       <button
         id="gb-page-prev"
@@ -3904,7 +3718,7 @@
     aria-labelledby="visitor-history-title"
     aria-describedby="visitor-history-subtitle"
   >
-        <!-- 전체 기간 누적 방문 + 닫기 -->
+    <!-- 전체 기간 누적 방문 + 닫기 -->
     <div class="visitor-history-heading">
       <div class="visitor-total-card" aria-label="전체 기간 누적 방문 수">
         <div class="visitor-total-caption">
@@ -3945,28 +3759,50 @@
     </button>
 
     <div id="visitor-history-content" hidden>
-      <div class="visitor-history-summary">
-        <p id="visitor-history-period"></p>
-
-        <div class="visitor-history-total-line">
-          <span id="visitor-history-total-label">기간 내 방문 합계</span>
-          <strong id="visitor-history-total">-</strong>
-        </div>
-      </div>
-
       <ul
         id="visitor-history-chart"
         class="visitor-history-chart"
         aria-label="날짜별 방문 수"
       ></ul>
-
-      <p class="visitor-history-guide">
-        동일 브라우저의 방문을 하루 1회 집계합니다.<br>
-        합계는 일별 방문 수의 합이며, 7일간의 고유 방문자 수와는 다릅니다.<br>
-        가장 방문이 많은 날을 진한 색으로 표시합니다.
-        <span id="visitor-history-start-note"></span>
-      </p>
     </div>
+  </dialog>
+
+  <!-- 설문조사 팝업 -->
+  <dialog
+    id="surveyPopup"
+    class="no-print"
+    aria-labelledby="surveyTitle"
+    aria-describedby="surveyDescription"
+  >
+    <h2 id="surveyTitle">
+      결제청구 에이전트,<br>
+      사용해 보니 어떠셨나요?
+    </h2>
+
+    <p id="surveyDescription">
+      더 편리한 서비스를 위해 약 1분만 의견을 들려주세요.
+      응답은 익명으로 수집되며, 아직 사용하지 않으신 분도
+      참여하실 수 있습니다.
+    </p>
+
+    <div class="survey-actions">
+      <a
+        id="surveyJoin"
+        href="https://forms.cloud.microsoft/r/qsq51L6Epc"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        설문 참여하기 ↗
+      </a>
+      <button id="surveyLater" type="button" autofocus>
+        나중에 참여하기
+      </button>
+    </div>
+
+    <label class="survey-hide">
+      <input id="surveyHideToday" type="checkbox">
+      오늘 하루 보지 않기
+    </label>
   </dialog>
 
   <!-- PNG 저장 라이브러리 -->
@@ -3981,6 +3817,7 @@
 
     const $ = id => document.getElementById(id);
     const DAY = 86400000;
+    const ALLOWED_ORIGIN = "https://ewlee0915.github.io";
     const has = (object, key) => Object.hasOwn(object, key);
     const money = value => value.toLocaleString("ko-KR");
     const displayMoney = value => value === 0 ? "-" : money(value);
@@ -4952,6 +4789,7 @@
       if (prev === null) {
         throw new Error("전월말 LOOKUP 대상 행의 잔고가 비어 있습니다.");
       }
+
       // 전월 말 기준 아직 청구기일이 도래하지 않은 매출
       const previousCarry = sum(
         rows.filter(row =>
@@ -4962,8 +4800,7 @@
         row => row.amt
       );
 
-      // 전월 말 잔고에서 미도래 매출을 제외한 누적 미결제액.
-      // 음수인 경우 별도 미결제액은 0원이며, 기존 기타 잔액에 반영됩니다.
+      // 전월 말 잔고에서 미도래 매출을 제외한 누적 미결제액
       const previousUnpaid = Math.max(
         safe(prev - previousCarry),
         0
@@ -5027,19 +4864,18 @@
         row => row.rec
       );
 
-      // 집계표의 실제 수금 분류는 변경하지 않습니다.
-      // 청구서용 기타에서 전월 미결제액만 분리합니다.
+      // 청구서용 기타에서 전월 미결제액만 분리
       const otherContract = safe(
         safe(contractTotal - sum(details, row => row.contract)) -
         previousUnpaid
       );
 
-      // 수금 대사는 전월 미결제액 배분 전 원래 분류로 수행합니다.
+      // 수금 대사는 전월 미결제액 배분 전 원래 분류로 수행
       const detailedReceived = safe(
         sum(details, row => row.received) + otherReceived
       );
 
-      // 당월 양수 결제액을 원장 순서대로 전월 미결제액에 우선 배분합니다.
+      // 당월 양수 결제액을 원장 순서대로 전월 미결제액에 우선 배분
       let previousUnpaidRemaining = previousUnpaid;
       let previousUnpaidApplied = 0;
       let otherAppliedToPrevious = 0;
@@ -5078,7 +4914,6 @@
             otherAppliedToPrevious + allocated
           );
         } else {
-          // 청구서에 없는 수금 분류는 임의로 기타에 넣지 않습니다.
           unclassifiedAppliedToPrevious = safe(
             unclassifiedAppliedToPrevious + allocated
           );
@@ -5108,8 +4943,6 @@
         );
       }
 
-      // 원래 수금액은 보존하고, 당월 조건별로 차감할 금액만 별도 계산합니다.
-      // 음수 수금도 원래 부호를 유지합니다.
       for (const detail of details) {
         detail.received_after_previous = safe(
           detail.received - detail.applied_to_previous
@@ -5124,7 +4957,6 @@
         otherContract - otherReceivedAfterPrevious
       );
 
-      // 배분한 결제액이 원래 결제액에서 한 번만 빠졌는지 검증합니다.
       const allocatedReceivedTotal = safe(
         safe(
           sum(details, row => row.received_after_previous) +
@@ -5576,8 +5408,6 @@
       }
 
       $("report").classList.remove("aggregate-selected");
-      $("holiday-report-warning").hidden = true;
-      $("holiday-report-warning").textContent = "";
 
       const reviewNotice = $("aggregate-review-warning");
       if (reviewNotice) {
@@ -5587,8 +5417,7 @@
 
       setMessage();
       setExportStatus();
-      $("aggregate-export-status").textContent = "";
-      $("aggregate-export-status").classList.remove("export-error");
+      setAggregateExportStatus();
       removePrintableInputs();
 
       if (aggregateFilterDialog.open) {
@@ -5802,11 +5631,6 @@
           input.value =
             savedNotes.get(input.getAttribute("aria-label")) ?? "";
         });
-
-      $("holiday-report-warning").hidden = !data.weekendOnly;
-      $("holiday-report-warning").textContent = data.weekendOnly
-        ? WEEKEND_ONLY_WARNING
-        : "";
 
       $("holiday-date-guide").textContent = data.weekendOnly
         ? "어음 발행·만기 요청일은 계약조건에 따라 산정하며, 주말만 제외했습니다. 공휴일은 반영되지 않았습니다."
@@ -6102,8 +5926,6 @@
         </tr>
       `;
 
-      // 일반 항목은 부호에 따라 합산·차감을 구분합니다.
-      // 0원 적용 행은 실제 추가 청구가 아니므로 별도로 표시합니다.
       function adjustmentRow(
         label,
         value,
@@ -6142,12 +5964,10 @@
       }
 
       if (basis && !filtered && basis.valid) {
-        // 기존 계산식 유지: 원장 소계 미포함 청구 구성액
         const otherAdjustment = safe(
           safe(basis.contract - sales) - basis.previous
         );
 
-        // 기존 계산식 유지: 추가 차감은 음수, 차감 제외는 양수
         const paymentAdjustment = safe(paid - basis.received);
 
         const net = safe(
@@ -6158,7 +5978,6 @@
           ) + paymentAdjustment
         );
 
-        // 기존 계산식 유지: 음수 청구액은 0원으로 표시
         const zeroFloorAdjustment = net < 0 ? safe(-net) : 0;
         const final = safe(net + zeroFloorAdjustment);
 
@@ -6319,8 +6138,14 @@
     }
 
     /* ========================================
-       10. 인쇄 및 PNG
+       10. 인쇄 및 PNG 공통 유틸
        ======================================== */
+
+    function setAggregateExportStatus(text = "", isError = false) {
+      const el = $("aggregate-export-status");
+      el.textContent = text;
+      el.classList.toggle("export-error", isError);
+    }
 
     function preparePrintableInputs() {
       removePrintableInputs();
@@ -6387,363 +6212,6 @@
       }
     }
 
-    function withTimeout(promise, milliseconds, message) {
-      let timer;
-
-      return Promise.race([
-        promise,
-        new Promise((resolve, reject) => {
-          timer = setTimeout(
-            () => reject(new Error(message)),
-            milliseconds
-          );
-        })
-      ]).finally(() => clearTimeout(timer));
-    }
-
-    function filenamePart(value) {
-      return String(value)
-        .replace(/[\/:*?"<>|\u0000-\u001F]/g, "_")
-        .trim()
-        .slice(0, 80);
-    }
-
-    function canvasToPngBlob(canvas) {
-      return new Promise((resolve, reject) => {
-        canvas.toBlob(blob => {
-          if (blob) {
-            resolve(blob);
-          } else {
-            reject(new Error("PNG 이미지 생성에 실패했습니다."));
-          }
-        }, "image/png");
-      });
-    }
-
-    async function saveReportPng() {
-      if (
-        !appState.valid ||
-        appState.savingPng ||
-        appState.calculating
-      ) {
-        return;
-      }
-
-      if (typeof window.html2canvas !== "function") {
-        setExportStatus(
-          "html2canvas.min.js를 불러오지 못했습니다. 파일명과 배포 상태를 확인해 주세요.",
-          true
-        );
-        return;
-      }
-
-      const sheet = $("report-sheet");
-
-      if (
-        $("report").hidden ||
-        sheet.getBoundingClientRect().width === 0
-      ) {
-        setExportStatus(
-          "결제청구서 탭을 연 뒤 다시 시도해 주세요.",
-          true
-        );
-        return;
-      }
-
-      const workspace = document.querySelector(".workspace");
-      const previousInert = workspace.inert;
-      const button = $("save-png");
-      const originalButtonText = button.textContent;
-
-      let canvas = null;
-      let downloadUrl = null;
-      let captureDocument = null;
-
-      appState.savingPng = true;
-      workspace.inert = true;
-      syncButtons();
-
-      button.textContent = "이미지 생성 중...";
-      setExportStatus("청구서를 이미지로 변환하고 있습니다.");
-
-      try {
-        if (document.fonts) {
-          await withTimeout(
-            document.fonts.ready,
-            15000,
-            "글꼴 로딩 시간이 초과되었습니다."
-          );
-        }
-
-        await Promise.all(
-          [...sheet.querySelectorAll("img")].map(async image => {
-            await withTimeout(
-              image.decode(),
-              15000,
-              "로고 로딩 시간이 초과되었습니다."
-            );
-
-            if (!image.naturalWidth) {
-              throw new Error("logo.png를 읽지 못했습니다.");
-            }
-          })
-        );
-
-        const width = 750;
-        const targetWidth = 1000;
-        const exportScale = targetWidth / width;
-        const includeLedger = $("include-ledger-export").checked;
-
-        if (
-          includeLedger &&
-          aggregateFilterState.base !== selectedMonthEnd()
-        ) {
-          setExportStatus(
-            "청구서와 세부내역의 기준월이 다릅니다. " +
-            "집계 탭에서 기준일을 청구서 기준월과 동일하게 변경한 뒤 다시 저장해 주세요.",
-            true
-          );
-          return;
-        }
-
-        const recipientValue = $("recipient").value;
-        const commentValue = sheet.querySelector(".comment").innerText;
-
-        const noteValues = [...sheet.querySelectorAll(".note-input")]
-          .map(input => input.value);
-
-        const filename =
-          `결제청구서_${filenamePart($("base").value)}_` +
-          `${filenamePart(recipientValue) || "거래처"}` +
-          (includeLedger ? "_세부내역포함" : "") +
-          (appState.weekendOnly ? "_검토용_공휴일미반영" : "") +
-          ".png";
-
-        canvas = await window.html2canvas(sheet, {
-          backgroundColor: "#ffffff",
-          scale: exportScale,
-          useCORS: true,
-          allowTaint: false,
-          imageTimeout: 15000,
-          logging: false,
-          removeContainer: true,
-
-          onclone(clonedDocument) {
-            captureDocument = clonedDocument;
-
-            const clonedReport =
-              clonedDocument.getElementById("report");
-
-            const clonedSheet =
-              clonedDocument.getElementById("report-sheet");
-
-            const clonedWrap =
-              clonedReport.querySelector(".sheet-wrap");
-
-            clonedReport.hidden = false;
-            clonedReport.classList.remove("aggregate-selected");
-
-            Object.assign(clonedWrap.style, {
-              overflow: "visible",
-              border: "0",
-              borderRadius: "0",
-              boxShadow: "none"
-            });
-
-            clonedWrap.scrollLeft = 0;
-            clonedWrap.scrollTop = 0;
-
-            Object.assign(clonedSheet.style, {
-              width: `${width}px`,
-              minWidth: "0",
-              maxWidth: "none",
-              height: "auto",
-              maxHeight: "none",
-              overflow: "visible"
-            });
-
-            clonedReport.querySelectorAll(".print-input-text")
-              .forEach(element => element.remove());
-
-            const recipient =
-              clonedDocument.getElementById("recipient");
-
-            const recipientOutput =
-              clonedDocument.createElement("div");
-
-            recipientOutput.textContent = recipientValue;
-
-            Object.assign(recipientOutput.style, {
-              fontSize: "calc(14px - 1pt)",
-              width: "8cm",
-              maxWidth: "calc(100% - 45px)",
-              minWidth: "0",
-              padding: "6px 8px",
-              fontWeight: "700",
-              lineHeight: "1.6",
-              whiteSpace: "pre-wrap",
-              overflowWrap: "anywhere"
-            });
-
-            recipient.replaceWith(recipientOutput);
-
-            clonedReport.querySelector(".recipient-row")
-              .style.alignItems = "flex-start";
-
-            clonedSheet.querySelectorAll(".note-input")
-              .forEach((input, index) => {
-                const output = clonedDocument.createElement("div");
-                output.textContent = noteValues[index] ?? "";
-
-                Object.assign(output.style, {
-                  width: "100%",
-                  minHeight: "28px",
-                  padding: "4px 6px",
-                  background: "transparent",
-                  fontSize: "12px",
-                  lineHeight: "1.6",
-                  textAlign: "center",
-                  whiteSpace: "pre-wrap",
-                  overflowWrap: "anywhere"
-                });
-
-                input.replaceWith(output);
-              });
-
-            const comment = clonedSheet.querySelector(".comment");
-            comment.textContent = commentValue;
-            comment.removeAttribute("contenteditable");
-
-            Object.assign(comment.style, {
-              height: "auto",
-              maxHeight: "none",
-              overflow: "visible",
-              outline: "none"
-            });
-
-            // 체크박스 선택 시 청구서 아래에 일자별 매출 내역(세부내역) 이어 붙이기
-            if (includeLedger) {
-              const sourceLedgerPanel = document.getElementById("aggregate-ledger-panel");
-              if (sourceLedgerPanel) {
-                const clonedLedgerSection = sourceLedgerPanel.cloneNode(true);
-                clonedLedgerSection.removeAttribute("id");
-
-                Object.assign(clonedLedgerSection.style, {
-                  marginTop: "28px",
-                  padding: "24px 0 0",
-                  border: "0",
-                  borderTop: "2px dashed #bcc8d6",
-                  borderRadius: "0",
-                  boxShadow: "none"
-                });
-
-                const ledgerHeader = clonedLedgerSection.querySelector(".aggregate-export-header");
-                if (ledgerHeader) {
-                  ledgerHeader.remove();
-                }
-
-                const ledgerScroll = clonedLedgerSection.querySelector(".aggregate-scroll");
-                if (ledgerScroll) {
-                  ledgerScroll.removeAttribute("id");
-                  Object.assign(ledgerScroll.style, {
-                    maxHeight: "none",
-                    height: "auto",
-                    overflow: "visible",
-                    borderRadius: "6px"
-                  });
-                }
-
-                clonedLedgerSection.querySelectorAll("thead th").forEach(th => {
-                  th.style.position = "static";
-                });
-
-                clonedLedgerSection
-                  .querySelectorAll(".no-print, .aggregate-filter-button")
-                  .forEach(el => el.remove());
-
-                clonedSheet.appendChild(clonedLedgerSection);
-              }
-            }
-
-            const bounds = clonedSheet.getBoundingClientRect();
-            const pixelWidth = Math.ceil(bounds.width * exportScale);
-            const pixelHeight = Math.ceil(bounds.height * exportScale);
-            if (
-              pixelWidth > 16000 ||
-              pixelHeight > 16000 ||
-              pixelWidth * pixelHeight > 20000000
-            ) {
-              throw new Error(
-                "청구서가 단일 PNG로 저장하기에 너무 큽니다. 비고·Comment를 줄이거나 PDF 저장을 이용해 주세요."
-              );
-            }
-          }
-        });
-
-        if (!canvas.width || !canvas.height) {
-          throw new Error("빈 이미지가 생성되었습니다.");
-        }
-
-        const blob = await canvasToPngBlob(canvas);
-        downloadUrl = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = downloadUrl;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setExportStatus(
-          "PNG 다운로드를 요청했습니다. 브라우저 다운로드 목록을 확인해 주세요."
-        );
-      } catch (error) {
-        setExportStatus(
-          "PNG 저장에 실패했습니다. logo.png와 html2canvas.min.js의 배포 상태를 확인해 주세요.\n" +
-          (error instanceof Error ? error.message : String(error)),
-          true
-        );
-      } finally {
-        try {
-          const frame =
-            captureDocument?.defaultView?.frameElement;
-
-          if (frame?.isConnected) {
-            frame.remove();
-          }
-
-          if (canvas) {
-            canvas.width = 0;
-            canvas.height = 0;
-          }
-
-          if (downloadUrl) {
-            const urlToRevoke = downloadUrl;
-
-            setTimeout(
-              () => URL.revokeObjectURL(urlToRevoke),
-              60000
-            );
-          }
-        } finally {
-          appState.savingPng = false;
-          workspace.inert = previousInert;
-          button.textContent = originalButtonText;
-          syncButtons();
-        }
-      }
-    }
-
-    /* ========================================
-       10-1. 세부내역(원장) 인쇄 및 PNG 저장
-       ======================================== */
-
-    function setAggregateExportStatus(text = "", isError = false) {
-      const el = $("aggregate-export-status");
-      el.textContent = text;
-      el.classList.toggle("export-error", isError);
-    }
-
     function printAggregateLedger() {
       if (
         !appState.aggregateValid ||
@@ -6784,36 +6252,59 @@
       }
     }
 
-    async function saveAggregatePng() {
-      if (
-        !appState.aggregateValid ||
-        appState.savingPng ||
-        appState.calculating
-      ) {
-        return;
-      }
+    function withTimeout(promise, milliseconds, message) {
+      let timer;
 
+      return Promise.race([
+        promise,
+        new Promise((resolve, reject) => {
+          timer = setTimeout(
+            () => reject(new Error(message)),
+            milliseconds
+          );
+        })
+      ]).finally(() => clearTimeout(timer));
+    }
+
+    function filenamePart(value) {
+      return String(value)
+        .replace(/[\/:*?"<>|\u0000-\u001F]/g, "_")
+        .trim()
+        .slice(0, 80);
+    }
+
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) {
+            resolve(blob);
+          } else {
+            reject(new Error("PNG 이미지 생성에 실패했습니다."));
+          }
+        }, "image/png");
+      });
+    }
+
+    async function exportElementToPng({
+      targetElement,
+      button,
+      setStatusFn,
+      progressMessage,
+      filename,
+      onCloneElement,
+      sizeExceededMessage,
+      failurePrefix
+    }) {
       if (typeof window.html2canvas !== "function") {
-        setAggregateExportStatus(
-          "html2canvas.min.js를 불러오지 못했습니다. 배포 상태를 확인해 주세요.",
+        setStatusFn(
+          "html2canvas.min.js를 불러오지 못했습니다. 파일명과 배포 상태를 확인해 주세요.",
           true
         );
         return;
       }
 
-      const panel = $("aggregate-ledger-panel");
-
-      if (
-        $("aggregate-panel").hidden ||
-        panel.getBoundingClientRect().width === 0
-      ) {
-        setAggregateExportStatus("집계 탭을 연 뒤 다시 시도해 주세요.", true);
-        return;
-      }
-
       const workspace = document.querySelector(".workspace");
       const previousInert = workspace.inert;
-      const button = $("save-aggregate-png");
       const originalButtonText = button.textContent;
 
       let canvas = null;
@@ -6825,16 +6316,24 @@
       syncButtons();
 
       button.textContent = "이미지 생성 중...";
-      setAggregateExportStatus("세부내역을 이미지로 변환하고 있습니다.");
+      setStatusFn(progressMessage);
 
       try {
         if (document.fonts) {
-          await withTimeout(document.fonts.ready, 15000, "글꼴 로딩 시간이 초과되었습니다.");
+          await withTimeout(
+            document.fonts.ready,
+            15000,
+            "글꼴 로딩 시간이 초과되었습니다."
+          );
         }
 
         await Promise.all(
-          [...panel.querySelectorAll("img")].map(async image => {
-            await withTimeout(image.decode(), 15000, "로고 로딩 시간이 초과되었습니다.");
+          [...targetElement.querySelectorAll("img")].map(async image => {
+            await withTimeout(
+              image.decode(),
+              15000,
+              "로고 로딩 시간이 초과되었습니다."
+            );
 
             if (!image.naturalWidth) {
               throw new Error("logo.png를 읽지 못했습니다.");
@@ -6845,19 +6344,8 @@
         const width = 750;
         const targetWidth = 1000;
         const exportScale = targetWidth / width;
-        const baseDate = aggregateFilterState.base || $("base").value;
-        const recipientValue = $("recipient").value;
 
-        const notice = $("aggregate-review-warning");
-        const reviewOnly = Boolean(notice && !notice.hidden);
-
-        const filename =
-          `결제청구_세부내역_${filenamePart(baseDate)}_` +
-          `${filenamePart(recipientValue) || "거래처"}` +
-          (reviewOnly ? "_검토용" : "") +
-          ".png";
-
-        canvas = await window.html2canvas(panel, {
+        canvas = await window.html2canvas(targetElement, {
           backgroundColor: "#ffffff",
           scale: exportScale,
           useCORS: true,
@@ -6868,54 +6356,9 @@
 
           onclone(clonedDocument) {
             captureDocument = clonedDocument;
+            const clonedTarget = onCloneElement(clonedDocument, width);
 
-            const clonedAggPanel = clonedDocument.getElementById("aggregate-panel");
-            const clonedLedgerPanel = clonedDocument.getElementById("aggregate-ledger-panel");
-            const clonedScroll = clonedDocument.getElementById("aggregate-ledger-scroll");
-            const clonedHeader = clonedLedgerPanel.querySelector(".aggregate-export-header");
-
-            clonedAggPanel.hidden = false;
-
-            Object.assign(clonedLedgerPanel.style, {
-              width: `${width}px`,
-              minWidth: `${width}px`,
-              maxWidth: "none",
-              padding: "24px 20px",
-              border: "0",
-              borderRadius: "0",
-              boxShadow: "none"
-            });
-
-            if (clonedHeader) {
-              Object.assign(clonedHeader.style, {
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: "14px",
-                paddingBottom: "10px",
-                borderBottom: "2px solid #243b57"
-              });
-
-              const logoImg = clonedHeader.querySelector("img");
-              if (logoImg) logoImg.style.width = "110px";
-            }
-
-            Object.assign(clonedScroll.style, {
-              maxHeight: "none",
-              height: "auto",
-              overflow: "visible",
-              borderRadius: "6px"
-            });
-
-            clonedLedgerPanel.querySelectorAll("thead th").forEach(th => {
-              th.style.position = "static";
-            });
-
-            clonedLedgerPanel
-              .querySelectorAll(".no-print, .aggregate-filter-button")
-              .forEach(el => el.remove());
-
-            const bounds = clonedLedgerPanel.getBoundingClientRect();
+            const bounds = clonedTarget.getBoundingClientRect();
             const pixelWidth = Math.ceil(bounds.width * exportScale);
             const pixelHeight = Math.ceil(bounds.height * exportScale);
 
@@ -6924,10 +6367,7 @@
               pixelHeight > 16000 ||
               pixelWidth * pixelHeight > 20000000
             ) {
-              throw new Error(
-                "거래 건수가 많아 단일 PNG 이미지 한도를 초과했습니다. " +
-                "필터를 적용하거나 인쇄 / PDF 저장을 이용해 주세요."
-              );
+              throw new Error(sizeExceededMessage);
             }
           }
         });
@@ -6949,26 +6389,35 @@
           link.remove();
         }
 
-        setAggregateExportStatus(
+        setStatusFn(
           "PNG 다운로드를 요청했습니다. 브라우저 다운로드 목록을 확인해 주세요."
         );
       } catch (error) {
-        setAggregateExportStatus(
-          "PNG 저장에 실패했습니다.\n" +
+        setStatusFn(
+          failurePrefix +
           (error instanceof Error ? error.message : String(error)),
           true
         );
       } finally {
         try {
           const frame = captureDocument?.defaultView?.frameElement;
-          if (frame?.isConnected) frame.remove();
+
+          if (frame?.isConnected) {
+            frame.remove();
+          }
+
           if (canvas) {
             canvas.width = 0;
             canvas.height = 0;
           }
+
           if (downloadUrl) {
             const urlToRevoke = downloadUrl;
-            setTimeout(() => URL.revokeObjectURL(urlToRevoke), 60000);
+
+            setTimeout(
+              () => URL.revokeObjectURL(urlToRevoke),
+              60000
+            );
           }
         } finally {
           appState.savingPng = false;
@@ -6977,6 +6426,286 @@
           syncButtons();
         }
       }
+    }
+
+    async function saveReportPng() {
+      if (
+        !appState.valid ||
+        appState.savingPng ||
+        appState.calculating
+      ) {
+        return;
+      }
+
+      const sheet = $("report-sheet");
+
+      if (
+        $("report").hidden ||
+        sheet.getBoundingClientRect().width === 0
+      ) {
+        setExportStatus(
+          "결제청구서 탭을 연 뒤 다시 시도해 주세요.",
+          true
+        );
+        return;
+      }
+
+      const includeLedger = $("include-ledger-export").checked;
+
+      if (
+        includeLedger &&
+        aggregateFilterState.base !== selectedMonthEnd()
+      ) {
+        setExportStatus(
+          "청구서와 세부내역의 기준월이 다릅니다. " +
+          "집계 탭에서 기준일을 청구서 기준월과 동일하게 변경한 뒤 다시 저장해 주세요.",
+          true
+        );
+        return;
+      }
+
+      const recipientValue = $("recipient").value;
+      const commentValue = sheet.querySelector(".comment").innerText;
+      const noteValues = [...sheet.querySelectorAll(".note-input")]
+        .map(input => input.value);
+
+      const filename =
+        `결제청구서_${filenamePart($("base").value)}_` +
+        `${filenamePart(recipientValue) || "거래처"}` +
+        (includeLedger ? "_세부내역포함" : "") +
+        (appState.weekendOnly ? "_검토용_공휴일미반영" : "") +
+        ".png";
+
+      await exportElementToPng({
+        targetElement: sheet,
+        button: $("save-png"),
+        setStatusFn: setExportStatus,
+        progressMessage: "청구서를 이미지로 변환하고 있습니다.",
+        filename,
+        sizeExceededMessage: includeLedger
+          ? "청구서와 세부내역을 합친 이미지가 단일 PNG 한도를 초과했습니다. '일자별 매출 내역 함께 출력'을 해제하거나 PDF 저장을 이용해 주세요."
+          : "청구서가 단일 PNG로 저장하기에 너무 큽니다. 비고·Comment를 줄이거나 PDF 저장을 이용해 주세요.",
+        failurePrefix:
+          "PNG 저장에 실패했습니다. logo.png와 html2canvas.min.js의 배포 상태를 확인해 주세요.\n",
+        onCloneElement(clonedDocument, width) {
+          const clonedReport = clonedDocument.getElementById("report");
+          const clonedSheet = clonedDocument.getElementById("report-sheet");
+          const clonedWrap = clonedReport.querySelector(".sheet-wrap");
+
+          clonedReport.hidden = false;
+          clonedReport.classList.remove("aggregate-selected");
+
+          Object.assign(clonedWrap.style, {
+            overflow: "visible",
+            border: "0",
+            borderRadius: "0",
+            boxShadow: "none"
+          });
+
+          clonedWrap.scrollLeft = 0;
+          clonedWrap.scrollTop = 0;
+
+          Object.assign(clonedSheet.style, {
+            width: `${width}px`,
+            minWidth: "0",
+            maxWidth: "none",
+            height: "auto",
+            maxHeight: "none",
+            overflow: "visible"
+          });
+
+          clonedReport.querySelectorAll(".print-input-text")
+            .forEach(element => element.remove());
+
+          const recipient = clonedDocument.getElementById("recipient");
+          const recipientOutput = clonedDocument.createElement("div");
+          recipientOutput.textContent = recipientValue;
+
+          Object.assign(recipientOutput.style, {
+            fontSize: "calc(14px - 1pt)",
+            width: "8cm",
+            maxWidth: "calc(100% - 45px)",
+            minWidth: "0",
+            padding: "6px 8px",
+            fontWeight: "700",
+            lineHeight: "1.6",
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere"
+          });
+
+          recipient.replaceWith(recipientOutput);
+
+          clonedReport.querySelector(".recipient-row")
+            .style.alignItems = "flex-start";
+
+          clonedSheet.querySelectorAll(".note-input")
+            .forEach((input, index) => {
+              const output = clonedDocument.createElement("div");
+              output.textContent = noteValues[index] ?? "";
+
+              Object.assign(output.style, {
+                width: "100%",
+                minHeight: "28px",
+                padding: "4px 6px",
+                background: "transparent",
+                fontSize: "12px",
+                lineHeight: "1.6",
+                textAlign: "center",
+                whiteSpace: "pre-wrap",
+                overflowWrap: "anywhere"
+              });
+
+              input.replaceWith(output);
+            });
+
+          const comment = clonedSheet.querySelector(".comment");
+          comment.textContent = commentValue;
+          comment.removeAttribute("contenteditable");
+
+          Object.assign(comment.style, {
+            height: "auto",
+            maxHeight: "none",
+            overflow: "visible",
+            outline: "none"
+          });
+
+          if (includeLedger) {
+            const sourceLedgerPanel = document.getElementById("aggregate-ledger-panel");
+            if (sourceLedgerPanel) {
+              const clonedLedgerSection = sourceLedgerPanel.cloneNode(true);
+              clonedLedgerSection.removeAttribute("id");
+
+              Object.assign(clonedLedgerSection.style, {
+                marginTop: "28px",
+                padding: "24px 0 0",
+                border: "0",
+                borderTop: "2px dashed #bcc8d6",
+                borderRadius: "0",
+                boxShadow: "none"
+              });
+
+              const ledgerHeader = clonedLedgerSection.querySelector(".aggregate-export-header");
+              if (ledgerHeader) {
+                ledgerHeader.remove();
+              }
+
+              const ledgerScroll = clonedLedgerSection.querySelector(".aggregate-scroll");
+              if (ledgerScroll) {
+                ledgerScroll.removeAttribute("id");
+                Object.assign(ledgerScroll.style, {
+                  maxHeight: "none",
+                  height: "auto",
+                  overflow: "visible",
+                  borderRadius: "6px"
+                });
+              }
+
+              clonedLedgerSection.querySelectorAll("thead th").forEach(th => {
+                th.style.position = "static";
+              });
+
+              clonedLedgerSection
+                .querySelectorAll(".no-print, .aggregate-filter-button")
+                .forEach(el => el.remove());
+
+              clonedSheet.appendChild(clonedLedgerSection);
+            }
+          }
+
+          return clonedSheet;
+        }
+      });
+    }
+
+    async function saveAggregatePng() {
+      if (
+        !appState.aggregateValid ||
+        appState.savingPng ||
+        appState.calculating
+      ) {
+        return;
+      }
+
+      const panel = $("aggregate-ledger-panel");
+
+      if (
+        $("aggregate-panel").hidden ||
+        panel.getBoundingClientRect().width === 0
+      ) {
+        setAggregateExportStatus("집계 탭을 연 뒤 다시 시도해 주세요.", true);
+        return;
+      }
+
+      const baseDate = aggregateFilterState.base || $("base").value;
+      const recipientValue = $("recipient").value;
+      const notice = $("aggregate-review-warning");
+      const reviewOnly = Boolean(notice && !notice.hidden);
+
+      const filename =
+        `결제청구_세부내역_${filenamePart(baseDate)}_` +
+        `${filenamePart(recipientValue) || "거래처"}` +
+        (reviewOnly ? "_검토용" : "") +
+        ".png";
+
+      await exportElementToPng({
+        targetElement: panel,
+        button: $("save-aggregate-png"),
+        setStatusFn: setAggregateExportStatus,
+        progressMessage: "세부내역을 이미지로 변환하고 있습니다.",
+        filename,
+        sizeExceededMessage:
+          "거래 건수가 많아 단일 PNG 이미지 한도를 초과했습니다. 필터를 적용하거나 인쇄 / PDF 저장을 이용해 주세요.",
+        failurePrefix: "PNG 저장에 실패했습니다.\n",
+        onCloneElement(clonedDocument, width) {
+          const clonedAggPanel = clonedDocument.getElementById("aggregate-panel");
+          const clonedLedgerPanel = clonedDocument.getElementById("aggregate-ledger-panel");
+          const clonedScroll = clonedDocument.getElementById("aggregate-ledger-scroll");
+          const clonedHeader = clonedLedgerPanel.querySelector(".aggregate-export-header");
+
+          clonedAggPanel.hidden = false;
+
+          Object.assign(clonedLedgerPanel.style, {
+            width: `${width}px`,
+            minWidth: `${width}px`,
+            maxWidth: "none",
+            padding: "24px 20px",
+            border: "0",
+            borderRadius: "0",
+            boxShadow: "none"
+          });
+
+          if (clonedHeader) {
+            Object.assign(clonedHeader.style, {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: "14px",
+              paddingBottom: "10px",
+              borderBottom: "2px solid #243b57"
+            });
+
+            const logoImg = clonedHeader.querySelector("img");
+            if (logoImg) logoImg.style.width = "110px";
+          }
+
+          Object.assign(clonedScroll.style, {
+            maxHeight: "none",
+            height: "auto",
+            overflow: "visible",
+            borderRadius: "6px"
+          });
+
+          clonedLedgerPanel.querySelectorAll("thead th").forEach(th => {
+            th.style.position = "static";
+          });
+
+          clonedLedgerPanel
+            .querySelectorAll(".no-print, .aggregate-filter-button")
+            .forEach(el => el.remove());
+
+          return clonedLedgerPanel;
+        }
+      });
     }
 
     /* ========================================
@@ -7416,21 +7145,14 @@
     $("base").value = currentMonthValue();
     invalidate("initial");
     updateGuide();
-  </script>
 
-  <script>
     /* ========================================
        13. 의견 게시판 (계산 기능과 독립 실행)
        ======================================== */
 
     (() => {
-      "use strict";
-
       const API = "https://skplasma-guestbook.eunwook.workers.dev";
-      const ALLOWED_ORIGIN = "https://ewlee0915.github.io";
-      const byId = id => document.getElementById(id);
-      const dialog = byId("guestbook-dialog");
-
+      const dialog = $("guestbook-dialog");
       const ENTRY_PAGE_SIZE = 4;
 
       const state = {
@@ -7444,25 +7166,23 @@
         page: 1
       };
 
-      function isAllowedOrigin() {
-        return location.origin === ALLOWED_ORIGIN;
-      }
+      const isAllowedOrigin = () => location.origin === ALLOWED_ORIGIN;
 
       function setStatus(message = "", error = false) {
-        byId("gb-status").textContent = message;
-        byId("gb-status").classList.toggle("gb-error", error);
+        $("gb-status").textContent = message;
+        $("gb-status").classList.toggle("gb-error", error);
       }
 
       function updateControls() {
-        byId("gb-editor").disabled = state.busy;
-        byId("gb-submit").disabled = state.busy || !isAllowedOrigin();
+        $("gb-editor").disabled = state.busy;
+        $("gb-submit").disabled = state.busy || !isAllowedOrigin();
 
-        byId("gb-refresh").disabled =
+        $("gb-refresh").disabled =
           state.busy || Boolean(state.listPromise) || !isAllowedOrigin();
 
-        byId("gb-close").disabled = state.busy;
+        $("gb-close").disabled = state.busy;
 
-        byId("gb-list").querySelectorAll("button")
+        $("gb-list").querySelectorAll("button")
           .forEach(button => {
             button.disabled = state.busy;
           });
@@ -7477,16 +7197,16 @@
           Boolean(state.listPromise) ||
           !isAllowedOrigin();
 
-        byId("gb-page-prev").disabled =
+        $("gb-page-prev").disabled =
           pageLocked || state.page <= 1;
 
-        byId("gb-page-next").disabled =
+        $("gb-page-next").disabled =
           pageLocked || state.page >= totalPages;
       }
 
       function updateCount() {
-        byId("gb-count").textContent =
-          `${Array.from(byId("gb-comment").value).length} / 100자`;
+        $("gb-count").textContent =
+          `${Array.from($("gb-comment").value).length} / 100자`;
       }
 
       function setEditor(
@@ -7506,40 +7226,40 @@
         const creatingEntry = type === "entry" && action === "create";
         const label = type === "entry" ? "의견" : "댓글";
 
-        byId("gb-editor-title").textContent =
+        $("gb-editor-title").textContent =
           action === "create" ? `새 ${label} 작성` :
           action === "update" ? `${label} 수정` :
           `${label} 삭제`;
 
-        byId("gb-submit").textContent =
+        $("gb-submit").textContent =
           action === "create" ? `${label} 등록` :
           action === "update" ? "수정 저장" :
           "삭제하기";
 
-        byId("gb-submit").classList.toggle("gb-danger", deleting);
-        byId("gb-cancel").hidden = creatingEntry;
-        byId("gb-name-field").hidden = deleting;
-        byId("gb-content-field").hidden = deleting;
+        $("gb-submit").classList.toggle("gb-danger", deleting);
+        $("gb-cancel").hidden = creatingEntry;
+        $("gb-name-field").hidden = deleting;
+        $("gb-content-field").hidden = deleting;
 
-        byId("gb-nickname").value = action === "update" ? row.nickname : "";
-        byId("gb-comment").value = action === "update" ? row.comment : "";
-        byId("gb-password").value = "";
+        $("gb-nickname").value = action === "update" ? row.nickname : "";
+        $("gb-comment").value = action === "update" ? row.comment : "";
+        $("gb-password").value = "";
 
-        byId("gb-password").autocomplete = action === "create"
+        $("gb-password").autocomplete = action === "create"
           ? "new-password"
           : "current-password";
 
-        byId("gb-password").maxLength = action === "create" ? 12 : 128;
+        $("gb-password").maxLength = action === "create" ? 12 : 128;
 
-        byId("gb-password").placeholder = action === "create"
+        $("gb-password").placeholder = action === "create"
           ? "4~12자"
           : "작성 시 사용한 비밀번호";
 
-        byId("gb-password-help").textContent = action === "create"
+        $("gb-password-help").textContent = action === "create"
           ? "수정·삭제 시 필요한 비밀번호입니다. 다른 서비스의 비밀번호를 사용하지 마세요. 비밀번호 분실 시 직접 수정·삭제할 수 없습니다."
           : "이 글을 등록할 때 사용한 비밀번호를 입력해 주세요.";
 
-        const target = byId("gb-target");
+        const target = $("gb-target");
         target.hidden = creatingEntry;
 
         if (creatingEntry) {
@@ -7563,8 +7283,8 @@
         dialog.scrollTop = 0;
 
         const input = state.action === "delete"
-          ? byId("gb-password")
-          : byId("gb-nickname");
+          ? $("gb-password")
+          : $("gb-nickname");
 
         input.focus({ preventScroll: true });
       }
@@ -7673,9 +7393,9 @@
 
       function hasDraft() {
         return Boolean(
-          byId("gb-nickname").value.trim() ||
-          byId("gb-comment").value.trim() ||
-          byId("gb-password").value
+          $("gb-nickname").value.trim() ||
+          $("gb-comment").value.trim() ||
+          $("gb-password").value
         );
       }
 
@@ -7797,9 +7517,8 @@
         return card;
       }
 
-      // 조회된 최신 의견을 페이지당 4개씩 표시
       function renderEntryPage() {
-        const list = byId("gb-list");
+        const list = $("gb-list");
 
         const totalPages = Math.max(
           1,
@@ -7831,7 +7550,7 @@
             });
         }
 
-        byId("gb-page-info").textContent =
+        $("gb-page-info").textContent =
           `${state.page} / ${totalPages}`;
 
         updateControls();
@@ -7860,7 +7579,6 @@
         state.page = nextPage;
         renderEntryPage();
 
-        // 페이지를 바꾸면 의견 목록의 시작 부분으로 이동
         const heading = dialog.querySelector(".gb-list-heading");
 
         if (heading) {
@@ -7881,11 +7599,11 @@
         }
       }
 
-      byId("gb-page-prev").addEventListener("click", () => {
+      $("gb-page-prev").addEventListener("click", () => {
         changeEntryPage(-1);
       });
 
-      byId("gb-page-next").addEventListener("click", () => {
+      $("gb-page-next").addEventListener("click", () => {
         changeEntryPage(1);
       });
 
@@ -7894,7 +7612,7 @@
           return state.listPromise;
         }
 
-        const list = byId("gb-list");
+        const list = $("gb-list");
         list.setAttribute("aria-busy", "true");
 
         state.listPromise = (async () => {
@@ -7920,13 +7638,12 @@
         if (dialog.open) return;
 
         dialog.showModal();
-        byId("guestbook-title").focus({ preventScroll: true });
+        $("guestbook-title").focus({ preventScroll: true });
 
         dialog.scrollTop = 0;
         setStatus();
         setEditor();
 
-        // 게시판을 열 때마다 최신 의견이 있는 1페이지 표시
         state.page = 1;
         renderEntryPage();
 
@@ -7937,7 +7654,7 @@
             true
           );
 
-          byId("gb-list").replaceChildren(
+          $("gb-list").replaceChildren(
             createElement("p", "gb-empty", "로컬 미리보기 모드입니다.")
           );
           return;
@@ -7963,9 +7680,9 @@
           return;
         }
 
-        const password = byId("gb-password").value;
-        const nickname = byId("gb-nickname").value.trim();
-        const comment = byId("gb-comment").value.trim();
+        const password = $("gb-password").value;
+        const nickname = $("gb-nickname").value.trim();
+        const comment = $("gb-comment").value.trim();
 
         const maxPasswordLength = state.action === "create" ? 12 : 128;
 
@@ -7977,20 +7694,20 @@
             `비밀번호는 4~${maxPasswordLength}자로 입력해 주세요.`,
             true
           );
-          byId("gb-password").focus();
+          $("gb-password").focus();
           return;
         }
 
         if (state.action !== "delete") {
           if (!nickname || Array.from(nickname).length > 20) {
             setStatus("이름은 1~20자로 입력해 주세요.", true);
-            byId("gb-nickname").focus();
+            $("gb-nickname").focus();
             return;
           }
 
           if (!comment || Array.from(comment).length > 100) {
             setStatus("의견 또는 댓글은 1~100자로 입력해 주세요.", true);
-            byId("gb-comment").focus();
+            $("gb-comment").focus();
             return;
           }
         }
@@ -8031,7 +7748,6 @@
         try {
           const result = await apiRequest("/api/action", body);
 
-          // 보관 중인 목록도 먼저 1페이지로 맞춘 뒤 서버에서 갱신
           state.page = 1;
           renderEntryPage();
           setEditor();
@@ -8053,7 +7769,7 @@
         } catch (error) {
           setStatus(error.message, true);
         } finally {
-          byId("gb-password").value = "";
+          $("gb-password").value = "";
           state.busy = false;
           updateControls();
         }
@@ -8071,12 +7787,12 @@
         dialog.close();
       }
 
-      byId("open-guestbook").addEventListener("click", openGuestbook);
-      byId("gb-submit").addEventListener("click", submitAction);
-      byId("gb-comment").addEventListener("input", updateCount);
-      byId("gb-close").addEventListener("click", closeGuestbook);
+      $("open-guestbook").addEventListener("click", openGuestbook);
+      $("gb-submit").addEventListener("click", submitAction);
+      $("gb-comment").addEventListener("input", updateCount);
+      $("gb-close").addEventListener("click", closeGuestbook);
 
-      byId("gb-cancel").addEventListener("click", () => {
+      $("gb-cancel").addEventListener("click", () => {
         if (state.busy) return;
 
         if (hasDraft() && !window.confirm(
@@ -8090,7 +7806,7 @@
         focusEditor();
       });
 
-      byId("gb-refresh").addEventListener("click", async () => {
+      $("gb-refresh").addEventListener("click", async () => {
         if (
           state.busy ||
           state.listPromise ||
@@ -8114,27 +7830,23 @@
       });
 
       dialog.addEventListener("close", () => {
-        byId("gb-password").value = "";
-        byId("gb-nickname").value = "";
-        byId("gb-comment").value = "";
+        $("gb-password").value = "";
+        $("gb-nickname").value = "";
+        $("gb-comment").value = "";
         updateCount();
       });
 
       updateControls();
     })();
-  </script>
 
-  <script>
     /* ========================================
        14. 팝업 바깥 클릭으로 닫기
        ======================================== */
 
     (() => {
-      "use strict";
-
       function enableOutsideClose(dialogId, closeButtonId) {
-        const dialog = document.getElementById(dialogId);
-        const closeButton = document.getElementById(closeButtonId);
+        const dialog = $(dialogId);
+        const closeButton = $(closeButtonId);
 
         if (!dialog || !closeButton) {
           return;
@@ -8186,16 +7898,12 @@
       enableOutsideClose("update-note-dialog", "close-update-note");
       enableOutsideClose("guestbook-dialog", "gb-close");
     })();
-  </script>
 
-  <script>
     /* ========================================
        15. 우클릭 및 드래그 방지 (입력 영역 예외)
        ======================================== */
 
     (() => {
-      "use strict";
-
       const isEditable = target =>
         target instanceof Element &&
         Boolean(target.closest("input, textarea, [contenteditable]"));
@@ -8212,26 +7920,21 @@
         }
       });
     })();
-  </script>
 
-  <script>
     /* ========================================
        16. 방문 카운터 (계산·출력 기능과 독립 실행)
        ======================================== */
 
     (() => {
-      "use strict";
-
       const API = "https://skplasma-visitors.eunwook.workers.dev";
-      const ALLOWED_ORIGIN = "https://ewlee0915.github.io";
       const STORAGE_KEY = "skplasma.visitor-id.v1";
 
       const UUID_PATTERN =
         /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-      const counter = document.getElementById("visitor-counter");
-      const todayElement = document.getElementById("visitor-today");
-      const totalElement = document.getElementById("visitor-total");
+      const counter = $("visitor-counter");
+      const todayElement = $("visitor-today");
+      const totalElement = $("visitor-total");
 
       if (!counter || !todayElement || !totalElement) return;
 
@@ -8333,30 +8036,22 @@
 
       void updateVisitorCounter();
     })();
-  </script>
-  <script>
+
     /* ========================================
        17. 직전 7일 방문 통계 팝업
-       기존 방문 등록과 독립적으로 조회만 수행합니다.
        ======================================== */
 
     (() => {
-      "use strict";
-
       const API =
         "https://skplasma-visitors.eunwook.workers.dev/api/history";
 
-      const ALLOWED_ORIGIN = "https://ewlee0915.github.io";
-      const byId = id => document.getElementById(id);
+      const trigger = $("visitor-counter");
+      const dialog = $("visitor-history-dialog");
+      const status = $("visitor-history-status");
+      const content = $("visitor-history-content");
+      const chart = $("visitor-history-chart");
+      const retry = $("visitor-history-retry");
 
-      const trigger = byId("visitor-counter");
-      const dialog = byId("visitor-history-dialog");
-      const status = byId("visitor-history-status");
-      const content = byId("visitor-history-content");
-      const chart = byId("visitor-history-chart");
-      const retry = byId("visitor-history-retry");
-
-      const DAY = 86400000;
       let activeController = null;
       let startedOutside = false;
 
@@ -8476,20 +8171,6 @@
       function renderHistory(data) {
         chart.replaceChildren();
 
-        byId("visitor-history-period").textContent =
-          `${data.startDate.replaceAll("-", ".")} ~ ` +
-          data.endDate.replaceAll("-", ".");
-
-        const hasUnknown = data.days.some(day =>
-          day.status === "unknown"
-        );
-
-        byId("visitor-history-total-label").textContent =
-          hasUnknown ? "확인된 방문 합계" : "기간 내 방문 합계";
-
-        byId("visitor-history-total").textContent =
-          `${data.totalVisits.toLocaleString("ko-KR")}회`;
-
         const maximum = Math.max(
           0,
           ...data.days.map(day => day.visits ?? 0)
@@ -8541,11 +8222,6 @@
           chart.appendChild(row);
         }
 
-        byId("visitor-history-start-note").textContent =
-          data.trackingStartKnown
-            ? ` 집계 시작일: ${data.trackingStartDate.replaceAll("-", ".")}.`
-            : " 집계 시작일이 설정되지 않아 기록 없는 날짜는 ‘확인 불가’로 표시합니다.";
-
         content.hidden = false;
       }
 
@@ -8591,7 +8267,6 @@
 
           const validated = validatePayload(data);
 
-          // 팝업을 닫았거나 새 조회로 바뀐 경우 이전 결과를 표시하지 않습니다.
           if (
             activeController !== controller ||
             !dialog.open
@@ -8655,12 +8330,12 @@
         if (dialog.open) return;
 
         dialog.showModal();
-        byId("visitor-history-title").focus({ preventScroll: true });
+        $("visitor-history-title").focus({ preventScroll: true });
         dialog.scrollTop = 0;
         void loadHistory();
       });
 
-      byId("visitor-history-close").addEventListener(
+      $("visitor-history-close").addEventListener(
         "click",
         closeHistory
       );
@@ -8707,170 +8382,66 @@
         startedOutside = false;
       });
     })();
-  </script>
-<style>
-  #surveyPopup {
-    width: min(420px, calc(100% - 40px));
-    padding: 28px;
-    border: none;
-    border-radius: 16px;
-    box-sizing: border-box;
-    font-family: inherit;
-    color: #222;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-  }
 
-  #surveyPopup::backdrop {
-    background: rgba(0, 0, 0, 0.45);
-  }
+    /* ========================================
+       18. 설문조사 팝업
+       ======================================== */
 
-  #surveyPopup h2 {
-    margin: 0 0 14px;
-    font-size: 21px;
-    line-height: 1.5;
-  }
+    (() => {
+      const popup = $("surveyPopup");
+      const hideToday = $("surveyHideToday");
+      const storageKey = "billingSurveyHiddenDate";
 
-  #surveyPopup p {
-    margin: 0 0 20px;
-    font-size: 15px;
-    line-height: 1.7;
-  }
+      // 설문 운영을 종료하려면 false로 변경해 주세요.
+      const surveyEnabled = true;
 
-  .survey-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+      function localDate() {
+        const now = new Date();
+        return [
+          now.getFullYear(),
+          String(now.getMonth() + 1).padStart(2, "0"),
+          String(now.getDate()).padStart(2, "0")
+        ].join("-");
+      }
 
-  .survey-actions a,
-  .survey-actions button {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    font: inherit;
-    font-size: 14px;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-  }
+      let hiddenDate = null;
+      try {
+        hiddenDate = localStorage.getItem(storageKey);
+      } catch {
+        // 저장소가 제한되어도 팝업은 정상 동작합니다.
+      }
 
-  #surveyJoin {
-    background: #007f83;
-    color: #fff;
-  }
-
-  #surveyLater {
-    background: #f0f2f4;
-    color: #333;
-  }
-
-  .survey-hide {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 18px;
-    font-size: 13px;
-    color: #555;
-  }
-</style>
-
-<dialog
-  id="surveyPopup"
-  aria-labelledby="surveyTitle"
-  aria-describedby="surveyDescription"
->
-  <h2 id="surveyTitle">
-    결제청구 에이전트,<br>
-    사용해 보니 어떠셨나요?
-  </h2>
-
-  <p id="surveyDescription">
-    더 편리한 서비스를 위해 약 1분만 의견을 들려주세요.
-    응답은 익명으로 수집되며, 아직 사용하지 않으신 분도
-    참여하실 수 있습니다.
-  </p>
-
-  <div class="survey-actions">
-    <a
-      id="surveyJoin"
-      href="https://forms.cloud.microsoft/r/qsq51L6Epc"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      설문 참여하기 ↗
-    </a>
-    <button id="surveyLater" type="button" autofocus>
-      나중에 참여하기
-    </button>
-  </div>
-
-  <label class="survey-hide">
-    <input id="surveyHideToday" type="checkbox">
-    오늘 하루 보지 않기
-  </label>
-</dialog>
-
-<script>
-  (() => {
-    const popup = document.getElementById("surveyPopup");
-    const hideToday = document.getElementById("surveyHideToday");
-    const storageKey = "billingSurveyHiddenDate";
-
-    // 설문 운영을 종료하려면 false로 변경해 주세요.
-    const surveyEnabled = true;
-
-    function localDate() {
-      const now = new Date();
-      return [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0")
-      ].join("-");
-    }
-
-    let hiddenDate = null;
-    try {
-      hiddenDate = localStorage.getItem(storageKey);
-    } catch {
-      // 저장소가 제한되어도 팝업은 정상 동작합니다.
-    }
-
-    function savePreference() {
-      if (hideToday.checked) {
-        try {
-          localStorage.setItem(storageKey, localDate());
-        } catch {
-          // 저장소가 제한된 경우 숨김 설정은 유지되지 않습니다.
+      function savePreference() {
+        if (hideToday.checked) {
+          try {
+            localStorage.setItem(storageKey, localDate());
+          } catch {
+            // 저장소가 제한된 경우 숨김 설정은 유지되지 않습니다.
+          }
         }
       }
-    }
 
-    function closePopup() {
-      savePreference();
-      popup.close();
-    }
+      function closePopup() {
+        savePreference();
+        popup.close();
+      }
 
-    document.getElementById("surveyLater")
-      .addEventListener("click", closePopup);
+      $("surveyLater").addEventListener("click", closePopup);
+      $("surveyJoin").addEventListener("click", closePopup);
 
-    document.getElementById("surveyJoin")
-      .addEventListener("click", closePopup);
+      popup.addEventListener("cancel", savePreference);
 
-    // Esc 키로 닫을 때도 체크한 설정을 저장합니다.
-    popup.addEventListener("cancel", savePreference);
+      // 설문 종료: 2026년 12월 11일 오후 6시 (한국시간)
+      const surveyEndAt = new Date("2026-12-11T18:00:00+09:00").getTime();
 
-    // 설문 종료: 2026년 12월 11일 오후 6시 (한국시간)
-    const surveyEndAt = new Date("2026-12-11T18:00:00+09:00").getTime();
-
-    if (
-      surveyEnabled &&
-      Date.now() < surveyEndAt &&
-      hiddenDate !== localDate()
-    ) {
-      popup.showModal();
-    }
-  })();
-</script>
+      if (
+        surveyEnabled &&
+        Date.now() < surveyEndAt &&
+        hiddenDate !== localDate()
+      ) {
+        popup.showModal();
+      }
+    })();
+  </script>
 </body>
 </html>
