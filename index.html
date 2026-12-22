@@ -3382,7 +3382,7 @@
       </div>
 
       <p class="small version">
-        사내 업무용 · <strong>Version. 2.6</strong> · 2026.11.23. 배포
+        사내 업무용 · <strong>Version. 2.7</strong> · 2026.12.23. 배포
       </p>
 
       <div class="update-note-link">
@@ -3407,6 +3407,31 @@
     </h2>
 
     <div id="update-note-history-content" class="update-note-history">
+      <section>
+        <h3>Ver. 2.7 - 2026.12.23.</h3>
+        <p>어음 만기일 계산 및 원장 검증 개선</p>
+        <ul>
+          <li>
+            어음(1·2개월) 만기를 해당 개월 뒤 월말로 산정해, 다음 달로 밀리는 오류 개선
+          </li>
+          <li>
+            어음(3개월)은 발행 요청일 +90일 기준 유지
+          </li>
+          <li>
+            비고 앞뒤 공백 제거 후 결제조건 추출
+          </li>
+          <li>
+            잔고 공백을 누락값으로 처리하여 잘못된 0원 계산 방지
+          </li>
+          <li>
+            비고 열 누락 시 계산 중단 및 재입력 안내
+          </li>
+          <li>
+            거래일 순서가 뒤바뀐 경우 해당 행 안내 및 청구서 발행 제한
+          </li>
+        </ul>
+      </section>
+
       <section>
         <h3>Ver. 2.6 - 2026.11.23.</h3>
         <p>청구 내역 구분 및 계산 로직 개선</p>
@@ -4398,6 +4423,13 @@
         );
       }
 
+      // 결제조건 계산에 필요한 비고 열의 존재 여부 확인
+      if (!has(positions, "비고")) {
+        throw new Error(
+          "원장에 '비고' 열이 없습니다. 결제조건 계산에 필요한 열이므로, 비고 열을 포함한 전체 데이터를 다시 복사해 주세요."
+        );
+      }
+
       const rows = [];
       const warnings = [];
 
@@ -4428,7 +4460,9 @@
             code,
             amt: amount(get("합계금액")),
             rec: amount(get("수금액")),
-            balance: get("잔고") === "" ? null : amount(get("잔고")),
+            balance: String(get("잔고")).trim() === ""
+              ? null
+              : amount(get("잔고")),
             customer: get("연결거래처코드"),
             customer_name: get("연결거래처명"),
             remark: get("비고"),
@@ -4474,6 +4508,28 @@
 
       // 청구서 발행 검증 오류: 청구서만 차단 (집계·세부내역 출력은 허용)
       const reportErrors = [];
+
+      // 청구 기준일까지의 거래가 날짜 오름차순인지 확인합니다.
+      // 같은 날짜의 거래는 원본 순서를 유지합니다.
+      const rowsThroughBase = rows.filter(row => row.date <= base);
+
+      const reversedIndex = rowsThroughBase.findIndex(
+        (row, index) =>
+          index > 0 &&
+          rowsThroughBase[index - 1].date > row.date
+      );
+
+      if (reversedIndex >= 0) {
+        const before = rowsThroughBase[reversedIndex - 1];
+        const after = rowsThroughBase[reversedIndex];
+
+        reportErrors.push(
+          "원장의 거래일 순서가 뒤바뀌어 전월말 잔고 및 결제 배분을 확인해야 합니다.\n" +
+          `${before.line}행(${iso(before.date)}) → ` +
+          `${after.line}행(${iso(after.date)})\n` +
+          "MIS 원본의 날짜 오름차순 조회 결과를 행 순서 변경 없이 다시 복사해 주세요."
+        );
+      }
 
       const isPriceCorrectionRemark = remark =>
         String(remark ?? "").replace(/\s+/g, "").includes("단가정정");
@@ -5098,14 +5154,19 @@
         let maturity;
 
         if (row.label === "어음(3개월)") {
+          // 발행 요청일 + 90일 기준.
+          // previousWorkday()가 입력일 전날부터 검사하므로 +91을 전달합니다.
+          // 90일째가 주말·공휴일이면 직전 영업일로 조정합니다.
           maturity = previousWorkday(checkedDay(issue + 91));
         } else if (row.label === "어음(2개월)") {
+          // 청구 기준월에서 2개월 뒤 월말 → 해당일 또는 직전 영업일
           maturity = previousWorkday(
-            checkedDay(monthEnd(checkedDay(issue + 61)) + 1)
+            checkedDay(monthEnd(base, 2) + 1)
           );
         } else {
+          // 청구 기준월에서 1개월 뒤 월말 → 해당일 또는 직전 영업일
           maturity = previousWorkday(
-            checkedDay(monthEnd(checkedDay(issue + 31)) + 1)
+            checkedDay(monthEnd(base, 1) + 1)
           );
         }
 
